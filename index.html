@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MoradaUno · Investor Update</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--lila:#B14EB5;--teal:#00C7B1;--bg:#0B020F;--surface:#130A18;--surface2:#1C1124;--border:rgba(177,78,181,0.15);--border-strong:rgba(177,78,181,0.35);--text:#F0EAF2;--muted:#7A6B80;--muted2:#4A3D50}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+.gate-card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:40px 36px;text-align:center}
+.gate-logo{font-family:'Merriweather',serif;font-size:22px;font-weight:900;background:linear-gradient(135deg,#B14EB5,#00C7B1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.gate-sub{font-size:12px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:32px}
+.gate-label{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;text-align:left}
+.gate-input{width:100%;background:var(--bg);border:1px solid var(--border-strong);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'Figtree',monospace;font-size:15px;letter-spacing:3px;outline:none;transition:border-color 0.2s;margin-bottom:16px;text-align:center}
+.gate-input:focus{border-color:var(--lila)}
+.gate-btn{width:100%;background:linear-gradient(135deg,#671E75,#B14EB5);border:none;border-radius:8px;padding:13px;color:white;font-family:'Figtree',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity 0.2s,transform 0.15s}
+.gate-btn:hover{opacity:.9;transform:translateY(-1px)}
+.gate-error{font-size:12px;color:#e05252;margin-top:10px;min-height:16px}
+.gate-hint{font-size:11px;color:var(--muted2);margin-top:20px}
+#page{display:none}
+#page.visible{display:block;animation:fadeIn 0.6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,2,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-logo{font-family:'Merriweather',serif;font-size:18px;font-weight:900;background:linear-gradient(135deg,#B14EB5,#00C7B1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-tag{font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;border:1px solid var(--border-strong);border-radius:20px;padding:4px 12px}
+.w{max-width:900px;margin:0 auto;padding:56px 40px}
+.w.hero{padding-top:72px;padding-bottom:56px}
+.w.sm{padding-top:0;padding-bottom:40px}
+.bd{border-bottom:1px solid var(--border)}
+.ey{font-size:10px;letter-spacing:4px;color:var(--teal);text-transform:uppercase;margin-bottom:12px}
+.ey.p{color:var(--lila)}
+.st{font-family:'Merriweather',serif;font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--text);letter-spacing:-.5px;margin-bottom:10px}
+.sb{font-size:14px;line-height:1.75;color:#8A7A92;max-width:680px;margin-bottom:28px}
+.sb strong{color:var(--text);font-weight:600}
+.hero-title{font-family:'Merriweather',serif;font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin-bottom:24px}
+.hero-title span{background:linear-gradient(135deg,#B14EB5,#00C7B1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-body{font-size:16px;line-height:1.75;color:#A090A8;max-width:680px}
+.hero-body strong{color:var(--text);font-weight:600}
+.metrics-row{max-width:900px;margin:0 auto;padding:36px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;border-bottom:1px solid var(--border)}
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color 0.2s}
+.mc:hover{border-color:var(--border-strong)}
+.ml{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.mv{font-family:'Merriweather',serif;font-size:26px;font-weight:900;color:var(--text);letter-spacing:-1px;line-height:1;margin-bottom:5px}
+.mv.tl{color:var(--teal)}
+.ms{font-size:11px;color:var(--muted)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.ic{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden;transition:border-color 0.2s}
+.ic:hover{border-color:var(--border-strong)}
+.ic::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.ic.tl::before{background:linear-gradient(90deg,#00C7B1,transparent)}
+.ic.am::before{background:linear-gradient(90deg,#f5a623,transparent)}
+.ic.li::before{background:linear-gradient(90deg,#9B3FD9,transparent)}
+.itag{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:12px;font-weight:600}
+.itag.rec{background:rgba(0,199,177,.1);color:#00C7B1}
+.itag.ot{background:rgba(155,63,217,.12);color:#9B3FD9}
+.iamt{font-family:'Merriweather',serif;font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1;margin-bottom:3px}
+.iper{font-size:11px;color:var(--muted);margin-bottom:12px}
+.ititle{font-size:14px;font-weight:600;color:var(--text);margin-bottom:7px}
+.ibody{font-size:12px;line-height:1.6;color:var(--muted)}
+.itr{margin-top:18px;background:var(--surface2);border:1px solid var(--border-strong);border-radius:10px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.itlbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.itnums{display:flex;gap:28px;flex-wrap:wrap}
+.ititem{text-align:right}
+.itval{font-family:'Merriweather',serif;font-size:19px;font-weight:900;color:var(--text);letter-spacing:-.5px}
+.itsub{font-size:10px;color:var(--muted2);margin-top:2px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin-top:26px}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;transition:border-color 0.2s}
+.tc:hover{border-color:var(--border-strong)}
+.tco{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--lila);margin-bottom:7px}
+.tn{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+.tr{font-size:12px;color:var(--muted);margin-bottom:9px}
+.tp{display:inline-block;font-size:10px;background:rgba(177,78,181,.1);color:var(--lila);border-radius:20px;padding:3px 10px}
+.hcbox{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.hrow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hlbl{width:130px;font-size:11px;color:var(--muted);flex-shrink:0}
+.hbg{flex:1;background:var(--surface2);border-radius:4px;height:8px;overflow:hidden}
+.hbar{height:100%;border-radius:4px}
+.hval{width:44px;text-align:right;font-size:12px;font-weight:600;color:var(--text);flex-shrink:0}
+.tab-bar{display:flex;gap:4px;margin-bottom:22px}
+.tb{font-family:'Figtree',sans-serif;font-size:11px;padding:7px 18px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.tb.on{background:rgba(177,78,181,.15);border-color:var(--lila);color:var(--text)}
+.cbox{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 16px 20px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:0}
+.lc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;transition:border-color .2s}
+.lc:hover{border-color:var(--border-strong)}
+.li2{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:10px}
+.lt{font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px}
+.lb{font-size:11px;line-height:1.6;color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:22px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:900px;margin:0 auto}
+.fl{font-family:'Merriweather',serif;font-size:14px;font-weight:900;background:linear-gradient(135deg,#B14EB5,#00C7B1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.fn{font-size:11px;color:var(--muted2)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--muted2);border-radius:4px}
+@media(max-width:600px){nav,.w,.metrics-row,footer{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-card">
+    <div class="gate-logo">MoradaUno</div>
+    <div class="gate-sub">Investor Access</div>
+    <div class="gate-label">Access code</div>
+    <input id="pw-input" class="gate-input" type="password" placeholder="· · · · · · · ·" autocomplete="off" maxlength="32"/>
+    <button class="gate-btn" onclick="checkPw()">Enter</button>
+    <div class="gate-error" id="pw-error"></div>
+    <div class="gate-hint">This page is confidential and intended for current and prospective investors only.</div>
+  </div>
+</div>
+
+<div id="page">
+<nav><div class="nav-logo">MoradaUno</div><div class="nav-tag">Confidential · 2026</div></nav>
+
+<!-- HERO: Lead with the ask -->
+<section class="w hero bd">
+  <div class="ey">Existing Investor Update · April 2026</div>
+  <h1 class="hero-title">We're raising <span>$1.5M</span><br/>to move fast.</h1>
+  <p class="hero-body">MoradaUno is at ~$10M ARR, growing ~50% YoY, and approaching break-even on our base business. We've identified the next phase clearly: expand upstream into rental discovery and hire the operators to scale it. <strong>We can do this carefully — or we can do it with speed. We're choosing speed but realize there are factors to consider.</strong></p>
+</section>
+
+<!-- METRICS -->
+<div class="metrics-row">
+  <div class="mc"><div class="ml">ARR</div><div class="mv tl">~$10M</div><div class="ms">Annual recurring revenue</div></div>
+  <div class="mc"><div class="ml">YoY growth</div><div class="mv">~50%</div><div class="ms">Consistent 2+ years</div></div>
+  <div class="mc"><div class="ml">Broker network</div><div class="mv">5,000+</div><div class="ms">Active brokers</div></div>
+  <div class="mc"><div class="ml">Headcount</div><div class="mv">180</div><div class="ms">End of March 2026</div></div>
+  <div class="mc"><div class="ml">Base financials</div><div class="mv" style="font-size:18px;padding-top:4px">Break-even</div><div class="ms">Pre-investment</div></div>
+</div>
+
+<!-- SECTION 1: The strategic choice — scenario lines first -->
+<section class="w bd">
+  <div class="ey">The Challenge</div>
+  <h2 class="st">We have a window.<br/>Help us think through it.</h2>
+  <p class="sb">Our base business is healthy and improving. But we're facing a classic founder dilemma: we can see exactly what needs to be built, we have the team to build it, and the timing is right — yet deploying without a capital buffer means every decision carries more weight than it should. <strong>We want to share this to get your perspective and advice.</strong> The chart below shows what the two paths actually look like.</p>
+
+  <!-- No-fly zone callout -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px">
+    <div style="background:rgba(224,82,82,0.08);border:1px solid rgba(224,82,82,0.3);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e05252;margin-bottom:8px">No fundraise</div>
+      <div style="font-family:'Merriweather',serif;font-size:22px;font-weight:900;color:#e05252;margin-bottom:6px">~$960K</div>
+      <div style="font-size:12px;color:var(--muted)">End of 2027 balance. Operable, but closer to the no-fly zone — and that changes how we make decisions day to day.</div>
+    </div>
+    <div style="background:rgba(0,199,177,0.08);border:1px solid rgba(0,199,177,0.3);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:8px">With $1.5M raise</div>
+      <div style="font-family:'Merriweather',serif;font-size:22px;font-weight:900;color:var(--teal);margin-bottom:6px">~$2.46M</div>
+      <div style="font-size:12px;color:var(--muted)">End of 2027 balance. Enough runway to hire, build, and acquire with conviction — without second-guessing every spend.</div>
+    </div>
+    <div style="background:rgba(208,128,240,0.08);border:1px solid rgba(208,128,240,0.3);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#D080F0;margin-bottom:8px">Stacked $750K × 2</div>
+      <div style="font-family:'Merriweather',serif;font-size:22px;font-weight:900;color:#D080F0;margin-bottom:6px">~$2.46M</div>
+      <div style="font-size:12px;color:var(--muted)">Same end state. Tranches tied to milestones if preferred — same outcome, more flexibility.</div>
+    </div>
+  </div>
+
+  <!-- Lines chart shown first, waterfall second -->
+  <div class="tab-bar">
+    <button class="tb on" id="tab-ln" onclick="showTab('ln')">Scenario lines · monthly</button>
+    <button class="tb" id="tab-wf" onclick="showTab('wf')">Waterfall · base scenario</button>
+  </div>
+  <div id="pane-ln"><div class="cbox"><div id="chart-ln"></div></div><div style="margin-top:14px;padding:0 4px" id="leg-ln"></div></div>
+  <div id="pane-wf" style="display:none"><div class="cbox"><div id="chart-wf"></div></div><div style="margin-top:14px;padding:0 4px" id="leg-wf"></div></div>
+</section>
+
+<!-- SECTION 2: What we're deploying into -->
+<section class="w bd">
+  <div class="ey">Use of Capital · 2026–2027</div>
+  <h2 class="st">Three investments.<br/>One thesis.</h2>
+  <p class="sb">The capital doesn't go into overhead — it goes into three specific bets that expand the platform upstream and multiply what our existing team can do.</p>
+  <div class="igrid">
+    <div class="ic tl">
+      <div class="itag rec">Recurring</div>
+      <div class="iamt" style="color:#00C7B1">$600K</div>
+      <div class="iper">per year</div>
+      <div class="ititle">Matchmaking tech squad</div>
+      <div class="ibody">Dedicated engineering team building inventory aggregation and matchmaking — scraping broker WhatsApp groups, unifying fragmented portal listings, and powering rental discovery upstream of our guarantee and lease products.</div>
+    </div>
+    <div class="ic am">
+      <div class="itag rec">Recurring</div>
+      <div class="iamt" style="color:#f5a623">$200K</div>
+      <div class="iper">per year</div>
+      <div class="ititle">Core team upskilling</div>
+      <div class="ibody">Three senior hires from Kavak, Aplazo, and Clip — plus a company-wide AI foundations program. Output multiplier without headcount bloat across our 180-person team.</div>
+    </div>
+    <div class="ic li">
+      <div class="itag ot">One-time</div>
+      <div class="iamt" style="color:#9B3FD9">$150K</div>
+      <div class="iper">cash only · ESOP equity</div>
+      <div class="ititle">PropIA acqui-hire</div>
+      <div class="ibody">Two-person startup that already cracked Mexico's rental inventory fragmentation (in Puebla). Equity structured separately. Buy vs. build math yields faster deployment through acquisition.</div>
+    </div>
+  </div>
+  <div class="itr">
+    <div class="itlbl">Total new investment</div>
+    <div class="itnums">
+      <div class="ititem"><div class="itval">$800K<span style="font-size:12px;font-weight:400;color:var(--muted)">/yr</span></div><div class="itsub">Recurring (tech + upskilling)</div></div>
+      <div class="ititem"><div class="itval">$150K</div><div class="itsub">One-time (PropIA)</div></div>
+      <div class="ititem"><div class="itval" style="color:var(--teal)">$950K</div><div class="itsub">Year-one total outlay</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: The people -->
+<section class="w bd">
+  <div class="ey p">Team · New Hires</div>
+  <h2 class="st">Operators who've<br/>done it at scale.</h2>
+  <p class="sb">The upskilling budget isn't generic training — it's three specific operators from Mexico's fastest-growing companies, each hired to own a critical gap, plus an AI foundations program that makes our existing 180 move faster.</p>
+  <div class="tgrid">
+    <div class="tc"><div class="tco">New hire</div><div class="tn">Head of Operations</div><div class="tr">Scaling ops infrastructure for rapid growth</div><div class="tp">6 yrs · Kavak</div></div>
+    <div class="tc"><div class="tco">New hire</div><div class="tn">Growth Lead</div><div class="tr">Broker acquisition & activation funnels</div><div class="tp">Aplazo</div></div>
+    <div class="tc"><div class="tco">New hire</div><div class="tn">Marketing Manager</div><div class="tr">Brand, demand gen & broker comms</div><div class="tp">Clip</div></div>
+    <div class="tc"><div class="tco">New hire</div><div class="tn">Sr. Product / UX</div><div class="tr">Product design & user experience across broker and tenant flows</div><div class="tp">Kueski · Konfio</div></div>
+
+  </div>
+  <div style="margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="font-size:12px;color:var(--muted)">Total: <strong style="color:var(--text)">180 people</strong> · end of March 2026</div>
+    <div style="font-size:11px;color:var(--teal);background:rgba(0,199,177,.08);padding:4px 12px;border-radius:20px">Ops/CS growing 8–10%/yr · well below business growth</div>
+  </div>
+</section>
+
+<!-- SECTION 4: Close — why now -->
+<section class="w bd">
+  <div class="ey p">Why now</div>
+  <h2 class="st">We'd love your<br/>support on this.</h2>
+  <div class="lgrid">
+    <div class="lc"><div class="li2" style="background:rgba(0,199,177,.1)">📈</div><div class="lt">EBITDA inflects in 2027</div><div class="lb">Base business swings +$850K — the underlying model is working. The raise accelerates on top of a base that's already improving.</div></div>
+    <div class="lc"><div class="li2" style="background:rgba(155,63,217,.1)">🔑</div><div class="lt">PropIA (or us building it) won't wait</div><div class="lb">The team that is solving inventory fragmentation is potentially available. Either through acquisition or build-out, we will launch this.</div></div>
+    <div class="lc"><div class="li2" style="background:rgba(245,166,35,.1)">⚡</div><div class="lt">Compounding moat</div><div class="lb">Every month the matchmaking layer is live, we get denser data and stronger broker lock-in. Starting later means the moat builds later.</div></div>
+    <div class="lc" style="border-color:rgba(0,199,177,0.35)"><div class="li2" style="background:rgba(0,199,177,.1)">🤖</div><div class="lt">The window is open — for now</div><div class="lb">Nobody has cracked AI-powered inventory aggregation + lease closing in one platform yet. The full rental journey remains fragmented. That gap won't stay open.</div></div>
+
+  </div>
+</section>
+
+<!-- NEXT STEPS SECTION -->
+<section class="w bd">
+  <div class="ey p">Round Structure</div>
+  <h2 class="st">How we're thinking<br/>about this round.</h2>
+  <p class="sb">We've thought carefully about structure, sequencing, and alternatives. Here's where we landed.</p>
+  <div class="lgrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="lc" style="border-color:rgba(177,78,181,0.35)">
+      <div class="li2" style="background:rgba(177,78,181,0.1)">🤝</div>
+      <div class="lt">Internal first</div>
+      <div class="lb">We're coming to you before any external process. We'd like to close 60–70% of this round with existing investors, at terms that reflect the relationship.</div>
+    </div>
+    <div class="lc">
+      <div class="li2" style="background:rgba(116,209,234,0.1)">🎯</div>
+      <div class="lt">The rest</div>
+      <div class="lb">After internal participation, we'll raise the remainder externally — clean, targeted investors who add strategic value beyond capital.</div>
+    </div>
+    <div class="lc">
+      <div class="li2" style="background:rgba(245,166,35,0.1)">💡</div>
+      <div class="lt">Why not debt</div>
+      <div class="lb">We looked at it. The amount is too small for structured debt to make sense, and the spend profile — people and product — doesn't fit a debt instrument well. Equity is the right structure here.</div>
+    </div>
+  </div>
+
+</section>
+
+<footer><div class="fl">MoradaUno</div><div class="fn">Confidential. For authorized recipients only. · Mexico City, 2026</div></footer>
+</div>
+
+
+<script>
+const PASSWORD = "morada2026";
+function checkPw(){
+  const v=document.getElementById('pw-input').value.trim();
+  if(v===PASSWORD){
+    document.getElementById('gate').style.display='none';
+    const pg=document.getElementById('page');
+    pg.style.display='block'; pg.classList.add('visible');
+    setTimeout(()=>{drawLines();},150);
+  } else {
+    document.getElementById('pw-error').textContent='Incorrect access code. Please try again.';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown',e=>{if(e.key==='Enter')checkPw();});
+
+function showTab(t){
+  document.getElementById('pane-wf').style.display=t==='wf'?'block':'none';
+  document.getElementById('pane-ln').style.display=t==='ln'?'block':'none';
+  document.getElementById('tab-wf').className='tb'+(t==='wf'?' on':'');
+  document.getElementById('tab-ln').className='tb'+(t==='ln'?' on':'');
+  if(t==='wf'&&!document.getElementById('chart-wf').hasChildNodes()) drawWF();
+}
+
+const NS="http://www.w3.org/2000/svg";
+function se(tag,a,p){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);if(p)p.appendChild(e);return e;}
+function fmtV(v,sign){
+  const a=Math.abs(v),s=v<0?'−':(sign&&v>0?'+':'');
+  if(a>=1e6)return s+'$'+(a/1e6).toFixed(2)+'M';
+  if(a>=1e3)return s+'$'+Math.round(a/1e3)+'K';
+  return s+'$'+a;
+}
+function mkSVG(W,H){
+  const s=document.createElementNS(NS,'svg');
+  s.setAttribute('width','100%');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  s.style.display='block';s.style.overflow='visible';return s;
+}
+function mkTT(wrap){
+  const t=document.createElement('div');
+  t.style.cssText='position:absolute;display:none;pointer-events:none;background:#0a0110;border:1px solid rgba(177,78,181,0.5);border-radius:10px;padding:12px 16px;font-family:Figtree,sans-serif;font-size:11px;min-width:210px;z-index:20;color:#F0EAF2';
+  wrap.style.position='relative';wrap.appendChild(t);return t;
+}
+
+// Data from FR forecast M1 spreadsheet (waterfall section, rows 48-57)
+// Pro-rated: we are in Q2 2026, so 2026 figures cover Apr-Dec (9 months remaining)
+const WF = [
+  {lbl:'Q2 2026\n(start)',     val: 2100000, type:'abs',   col:'#671E75'},
+  {lbl:'Propia deal\n(cash)',  val: -150000, type:'delta', col:'#9B3FD9'},
+  {lbl:'Cashflow\nfrom ops',   val: -187500, type:'delta', col:'#0a3530'},
+  {lbl:'Core upskilling\n2026',val: -150000, type:'delta', col:'#f5a623'},
+  {lbl:'Tech squad\n2026',     val: -450000, type:'delta', col:'#e05252'},
+  {lbl:'End of\n2026',         val: 1162500, type:'total', col:'#1a0a2e'},
+  {lbl:'Cashflow\nfrom ops',   val:  600000, type:'delta', col:'#00C7B1'},
+  {lbl:'Core upskilling\n2027',val: -200000, type:'delta', col:'#f5a623'},
+  {lbl:'Tech squad\n2027',     val: -600000, type:'delta', col:'#e05252'},
+  {lbl:'End of\n2027',         val:  962500, type:'total', col:'#1a0a2e'},
+];
+
+// Monthly arrays for line chart (Apr 2026 = index 0, Dec 2027 = index 20)
+// 9 months 2026 (Apr-Dec) + 12 months 2027 = 21 months total
+const MO_LABELS=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec',
+                 'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHLY_EBITDA=[...Array(9).fill(-20833),...Array(12).fill(50000)];
+const MONTHLY_CORE  =Array(21).fill(-17176);
+const MONTHLY_TECH  =Array(21).fill(-49778);
+const MONTHLY_PROPIA=[-150000,...Array(20).fill(0)];
+const netM=MO_LABELS.map((_,i)=>MONTHLY_EBITDA[i]+MONTHLY_CORE[i]+MONTHLY_TECH[i]+MONTHLY_PROPIA[i]);
+
+function cumLine(start,inj){
+  let b=start;const pts=[b];
+  netM.forEach((n,i)=>{b+=n+(inj&&inj[i]?inj[i]:0);pts.push(Math.round(b));});
+  return pts;
+}
+const noFR   =cumLine(2100000);
+const addFR  =cumLine(3600000);         // Add FR: start $3,600,000 (row 42)
+const stacked=cumLine(2850000,{9:750000}); // Stacked: $2,850,000 + $750K in Jan 2027 (index 9)
+
+const CC={e:'#00C7B1',u:'#f5a623',p:'#9B3FD9',t:'#e05252'};
+const CL={n:'#8888AA',a:'#74D1EA',s:'#D080F0'};
+
+// WATERFALL - bridge chart from spreadsheet waterfall section
+function drawWF(){
+  const wrap=document.getElementById('chart-wf');
+  wrap.innerHTML='';
+  const W=wrap.clientWidth||820,H=420;
+  const PL=82,PR=26,PT=44,PB=64;
+  const cW=W-PL-PR,cH=H-PT-PB;
+
+  // Compute running bases for delta bars
+  let run=0;
+  const cols=WF.map(c=>{
+    const base=(c.type==='abs'||c.type==='total')?0:run;
+    if(c.type==='abs')run=c.val;
+    else if(c.type==='total')run=c.val;
+    else run+=c.val;
+    return {...c,base};
+  });
+
+  // Y range
+  const allV=cols.flatMap(c=>[c.base,c.base+c.val,c.val,0]);
+  const yMin=Math.min(...allV)*1.12,yMax=Math.max(...allV)*1.14;
+  const yR=yMax-yMin;
+  const yP=v=>PT+cH-((v-yMin)/yR)*cH;
+  const N=cols.length;
+  const slotW=cW/N;
+  const bW=Math.min(slotW*0.6,56);
+  const xC=i=>PL+(i+0.5)*slotW;
+
+  const svg=mkSVG(W,H);
+  const defs=se('defs',{},svg);
+
+  // Hatch for totals
+  const pat=se('pattern',{id:'hatch',patternUnits:'userSpaceOnUse',width:'6',height:'6',patternTransform:'rotate(45 0 0)'},defs);
+  se('line',{x1:'0',y1:'0',x2:'0',y2:'6',stroke:'rgba(177,78,181,0.7)','stroke-width':'2.5'},pat);
+  const cp=se('clipPath',{id:'wfc'},defs);
+  se('rect',{x:PL,y:PT-4,width:cW+4,height:cH+8},cp);
+
+  // Grid + Y axis
+  for(let t=0;t<=5;t++){
+    const v=yMin+yR*t/5,y=yP(v);
+    se('line',{x1:PL,x2:PL+cW,y1:y,y2:y,stroke:'#1C1124','stroke-width':'1'},svg);
+    se('text',{x:PL-8,y:y+4,'text-anchor':'end',fill:'#4A3D50','font-size':'10','font-family':'Figtree,sans-serif'},svg).textContent=fmtV(Math.round(v/50000)*50000);
+  }
+  se('line',{x1:PL,x2:PL+cW,y1:yP(0),y2:yP(0),stroke:'#3a1a40','stroke-width':'1.5'},svg);
+
+  // Year band labels + divider between col 4 (End 2026) and col 5 (EBITDA 2027)
+  se('text',{x:xC(2),y:PT-24,'text-anchor':'middle',fill:'#3A2D42','font-size':'11','font-weight':'600','font-family':'Figtree,sans-serif'},svg).textContent='2026  (Apr – Dec)';
+  se('text',{x:xC(7),y:PT-24,'text-anchor':'middle',fill:'#3A2D42','font-size':'11','font-weight':'600','font-family':'Figtree,sans-serif'},svg).textContent='2027  (full year)';
+  const divX=PL+5.5*slotW;
+  se('line',{x1:divX,x2:divX,y1:PT,y2:PT+cH,stroke:'#2a1a38','stroke-width':'1','stroke-dasharray':'4 3'},svg);
+
+  const bg=se('g',{'clip-path':'url(#wfc)'},svg);
+
+  cols.forEach((c,i)=>{
+    const cx=xC(i)-bW/2;
+    let barTop,barBot;
+    if(c.type==='abs'||c.type==='total'){
+      barTop=yP(c.val); barBot=yP(0);
+    } else {
+      barTop=yP(Math.max(c.base,c.base+c.val));
+      barBot=yP(Math.min(c.base,c.base+c.val));
+    }
+    const rh=Math.max(barBot-barTop,2);
+
+    // Bar fill
+    se('rect',{x:cx,y:barTop,width:bW,height:rh,fill:c.col,opacity:'0.88',rx:'3'},bg);
+    // Hatch overlay for totals
+    if(c.type==='total'){
+      se('rect',{x:cx,y:barTop,width:bW,height:rh,fill:'url(#hatch)',rx:'3'},bg);
+      se('rect',{x:cx,y:barTop,width:bW,height:rh,fill:'none',stroke:'rgba(177,78,181,0.6)','stroke-width':'1.5',rx:'3'},bg);
+    }
+
+    // Value label
+    const endVal=c.type==='delta'?c.base+c.val:c.val;
+    const isPos=c.val>=0||c.type==='abs'||c.type==='total';
+    const lblY=isPos?barTop-7:barBot+13;
+    const lbl=se('text',{x:xC(i),y:lblY,'text-anchor':'middle',fill:'#F0EAF2','font-size':'9','font-weight':'600','font-family':'Figtree,sans-serif'},svg);
+    lbl.textContent=fmtV(c.type==='delta'?c.val:endVal,c.type==='delta');
+
+    // Dashed connector to next delta bar
+    if(i<N-1&&c.type!=='total'){
+      const nx=cols[i+1];
+      if(nx.type==='delta'){
+        const cy=yP(endVal);
+        se('line',{x1:cx+bW,x2:xC(i+1)-bW/2,y1:cy,y2:cy,stroke:'#3A2D42','stroke-width':'1','stroke-dasharray':'3 3'},svg);
+      }
+    }
+
+    // X axis label (two lines)
+    c.lbl.split('\n').forEach((p,pi)=>{
+      se('text',{x:xC(i),y:H-PB+18+pi*13,'text-anchor':'middle',fill:'#4A3D50','font-size':'9','font-family':'Figtree,sans-serif'},svg).textContent=p;
+    });
+  });
+
+  wrap.appendChild(svg);
+
+  // Tooltip
+  const tt=mkTT(wrap);
+  svg.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect();
+    const idx=Math.floor((e.clientX-r.left-PL)/slotW);
+    if(idx<0||idx>=N){tt.style.display='none';return;}
+    const c=cols[idx];
+    const endVal=c.type==='delta'?c.base+c.val:c.val;
+    tt.innerHTML=`<div style="color:#5A4D62;letter-spacing:3px;text-transform:uppercase;font-size:9px;margin-bottom:8px">${c.lbl.replace('\n',' ')}</div>`+
+      `<div style="display:flex;justify-content:space-between;gap:14px;margin-bottom:3px"><span style="color:#6A5A72">${c.type==='delta'?'Change':'Balance'}</span><span style="color:${c.col};font-weight:600">${fmtV(c.val,c.type==='delta')}</span></div>`+
+      (c.type==='delta'?`<div style="display:flex;justify-content:space-between;gap:14px"><span style="color:#6A5A72">Running total</span><span style="color:#F0EAF2;font-weight:600">${fmtV(endVal)}</span></div>`:'');
+    tt.style.left=Math.min(e.clientX-r.left+12,W-220)+'px';
+    tt.style.top=Math.max(e.clientY-r.top-20,0)+'px';
+    tt.style.display='block';
+  });
+  svg.addEventListener('mouseleave',()=>tt.style.display='none');
+
+  // Legend
+  document.getElementById('leg-wf').innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+    <span style="font-size:9px;color:#3A2D42;letter-spacing:3px;text-transform:uppercase">Annual bridge →</span>
+    ${[['#671E75','Starting balance'],['#00C7B1','Cashflow positive'],['#0a3530','Cashflow negative'],['#9B3FD9','PropIA (one-time)'],['#f5a623','Core upskilling'],['#e05252','Tech squad']].map(([c,l])=>`<div style="display:flex;align-items:center;gap:5px"><div style="width:11px;height:11px;border-radius:2px;background:${c};opacity:.88"></div><span style="font-size:10px;color:#6A5A72">${l}</span></div>`).join('')}
+    <div style="display:flex;align-items:center;gap:5px"><div style="width:11px;height:11px;border-radius:2px;background:#1a0a2e;background-image:repeating-linear-gradient(45deg,rgba(177,78,181,0.6) 0,rgba(177,78,181,0.6) 1px,transparent 0,transparent 50%);background-size:6px 6px"></div><span style="font-size:10px;color:#6A5A72">Year-end total</span></div>
+  </div>`;
+}
+
+// SCENARIO LINES - monthly, Apr 2026 → Dec 2027 (21 months)
+let lv={n:true,a:true,s:true};
+function drawLines(){
+  const wrap=document.getElementById('chart-ln');
+  wrap.innerHTML='';
+  const W=wrap.clientWidth||820,H=390;
+  const PL=82,PR=90,PT=28,PB=44;  // PR=90 gives room for end labels
+  const cW=W-PL-PR,cH=H-PT-PB;
+  const NP=21; // indices 0..21, 22 data points
+
+  const allV=[...noFR,...addFR,...stacked];
+  const yMin=0,yMax=Math.max(...allV)*1.08;
+  const yR=yMax-yMin;
+  const yP=v=>PT+cH-((v-yMin)/yR)*cH;
+  const xP=i=>PL+(i/NP)*cW; // index 0=left edge, index 21=right edge of plot area
+
+  const svg=mkSVG(W,H);
+  const defs=se('defs',{},svg);
+
+  // Grid lines + Y labels
+  for(let t=0;t<=5;t++){
+    const v=yMin+yR*t/5,y=yP(v);
+    se('line',{x1:PL,x2:PL+cW,y1:y,y2:y,stroke:'#1C1124','stroke-width':'1'},svg);
+    se('text',{x:PL-8,y:y+4,'text-anchor':'end',fill:'#4A3D50','font-size':'10','font-family':'Figtree,sans-serif'},svg).textContent=fmtV(Math.round(v/50000)*50000);
+  }
+  se('line',{x1:PL,x2:PL+cW,y1:yP(0),y2:yP(0),stroke:'#3a1a40','stroke-width':'1.5'},svg);
+
+  // X axis month labels
+  const showIdx=new Set([1,3,5,7,9,11,13,15,17,19,21]);
+  MO_LABELS.forEach((m,i)=>{
+    if(!showIdx.has(i+1))return;
+    se('text',{x:xP(i+1),y:H-PB+16,'text-anchor':'middle',fill:'#4A3D50','font-size':'9','font-family':'Figtree,sans-serif'},svg).textContent=m;
+  });
+
+  // Year labels + divider at Jan 2027 boundary (between idx 9 and 10)
+  se('text',{x:(xP(0)+xP(9))/2,y:PT-10,'text-anchor':'middle',fill:'#3A2D42','font-size':'10','font-weight':'600','font-family':'Figtree,sans-serif'},svg).textContent='2026';
+  se('text',{x:(xP(10)+xP(21))/2,y:PT-10,'text-anchor':'middle',fill:'#3A2D42','font-size':'10','font-weight':'600','font-family':'Figtree,sans-serif'},svg).textContent='2027';
+  const dx=(xP(9)+xP(10))/2;
+  se('line',{x1:dx,x2:dx,y1:PT,y2:PT+cH,stroke:'#2a1a38','stroke-width':'1','stroke-dasharray':'4 3'},svg);
+
+  // Draw each scenario line — NO clip path, lines stay in bounds naturally
+  function drawL(data,col,dash,id){
+    const g=se('g',{id:'ll-'+id},svg);  // no clip-path
+    g.style.opacity=lv[id]?'1':'0';
+    g.style.transition='opacity 0.25s';
+
+    // Path through all 22 points
+    const d=data.map((v,i)=>(i===0?'M':'L')+xP(i).toFixed(1)+','+yP(v).toFixed(1)).join(' ');
+    const p=se('path',{d,fill:'none',stroke:col,'stroke-width':'2.5','stroke-linejoin':'round','stroke-linecap':'round'},g);
+    if(dash)p.setAttribute('stroke-dasharray','7 4');
+
+    // Dots every 3 steps + always last point
+    data.forEach((v,i)=>{
+      if(i%3===0||i===21)
+        se('circle',{cx:xP(i).toFixed(1),cy:yP(v).toFixed(1),r:'3.5',fill:col},g);
+    });
+
+    // End label next to last point
+    const ev=data[21];
+    se('text',{x:(xP(21)+8).toFixed(1),y:(yP(ev)+4).toFixed(1),fill:col,'font-size':'10','font-weight':'600','font-family':'Figtree,sans-serif'},g).textContent=fmtV(ev);
+  }
+
+  drawL(noFR,   CL.n,false,'n');
+  drawL(addFR,  CL.a,false,'a');
+  drawL(stacked,CL.s,true, 's');
+
+  wrap.appendChild(svg);
+
+  // Hover tooltip
+  const tt=mkTT(wrap);
+  svg.addEventListener('mousemove',e=>{
+    const r=svg.getBoundingClientRect();
+    const svgW=r.width;
+    const scaledX=(e.clientX-r.left)*(W/svgW);
+    const idx=Math.round((scaledX-PL)/cW*NP);
+    if(idx<0||idx>NP){tt.style.display='none';return;}
+    const mi=Math.min(idx,NP-1);
+    const yr=mi<9?'2026':'2027';
+    tt.innerHTML=`<div style="color:#5A4D62;letter-spacing:3px;text-transform:uppercase;font-size:9px;margin-bottom:8px">${MO_LABELS[mi]} ${yr}</div>`+
+      [{l:'No fundraise',v:noFR[idx],c:CL.n},{l:'+$1.5M raise',v:addFR[idx],c:CL.a},{l:'Stacked $750K×2',v:stacked[idx],c:CL.s}]
+      .map(r=>`<div style="display:flex;justify-content:space-between;gap:14px;margin-bottom:3px"><span style="color:#6A5A72">${r.l}</span><span style="color:${r.c};font-weight:600">${fmtV(r.v)}</span></div>`).join('');
+    const tx=Math.min(e.clientX-r.left+12,r.width-220);
+    tt.style.left=tx+'px';
+    tt.style.top=Math.max(e.clientY-r.top-20,0)+'px';
+    tt.style.display='block';
+  });
+  svg.addEventListener('mouseleave',()=>tt.style.display='none');
+
+  // Toggle legend
+  const leg=document.getElementById('leg-ln');
+  leg.innerHTML='';
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;align-items:center';
+  row.innerHTML=`<span style="font-size:9px;color:#3A2D42;letter-spacing:3px;text-transform:uppercase">Cumulative cash</span>`;
+  [{k:'n',c:CL.n,l:'No fundraise',d:false},{k:'a',c:CL.a,l:'+$1.5M raise',d:false},{k:'s',c:CL.s,l:'Stacked $750K×2',d:true}].forEach(s=>{
+    const btn=document.createElement('button');
+    const upd=()=>{btn.style.cssText=`background:${lv[s.k]?s.c+'22':'transparent'};border:1px solid ${lv[s.k]?s.c:'#2a1a30'};border-radius:7px;padding:6px 13px;cursor:pointer;display:flex;align-items:center;gap:7px;font-family:Figtree,sans-serif;font-size:11px;color:${lv[s.k]?'#F0EAF2':'#3A2D42'};transition:all .2s`;};
+    upd();
+    btn.innerHTML=`<div style="width:18px;height:2px;background:${s.d?'transparent':s.c};${s.d?'border-top:2px dashed '+s.c:''}border-radius:1px"></div>${s.l}`;
+    btn.addEventListener('click',()=>{
+      lv[s.k]=!lv[s.k];
+      const g=document.getElementById('ll-'+s.k);
+      if(g)g.style.opacity=lv[s.k]?'1':'0';
+      upd();
+    });
+    row.appendChild(btn);
+  });
+  leg.appendChild(row);
+}
+
+window.addEventListener('resize',()=>{
+  if(document.getElementById('page').classList.contains('visible')){
+    drawWF();
+    if(document.getElementById('pane-ln').style.display!=='none')drawLines();
+  }
+});
+</script>
+</body>
+</html>
